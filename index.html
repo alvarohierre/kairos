@@ -1,4 +1,19 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151922"><title>Kairos · Minalva</title>
+<script id="minalva-page-view">
+(() => {
+  const count = () => fetch('https://lpukgoezhewjopgxynrn.supabase.co/rest/v1/rpc/minalva_record_page_view', {
+    method: 'POST',
+    credentials: 'omit',
+    referrerPolicy: 'no-referrer',
+    headers: { apikey: 'sb_publishable_Q3bAkBX1KsdUP8bP0vYIpg_UeWhAsDt', 'Content-Type': 'application/json' },
+    body: '{}',
+    keepalive: true
+  }).catch(() => {});
+  if (document.prerendering) document.addEventListener('prerenderingchange', count, { once: true });
+  else count();
+})();
+</script>
+
 <style>
 :root{color-scheme:dark;--paper:#151922;--ink:#e0e5f0;--blue:#a4b9ed;--muted:#a2aab9;--line:#343c4a;--surface:#1d2330;--accent:#29354a}
 *{box-sizing:border-box}
@@ -53,6 +68,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);margin-top:24px;lette
 <div class="stats hidden" id="stats"><div class="stat"><small>Tu tiempo</small><b id="result"></b></div><div class="stat"><small>Desviación</small><b id="diff"></b></div></div>
 <details><summary>Cómo jugar</summary><ol><li>Pulsa Empezar intento.</li><li>El cronómetro se oculta desde el primer instante.</li><li>Pulsa Detener cuando creas que ha pasado el tiempo objetivo, que cambia cada día y va de 1 segundo a 1 minuto y 30 segundos.</li><li>Tu resultado se guarda hasta el siguiente día en este navegador.</li></ol></details>
 <noscript><p>Para jugar necesitas abrir esta página con JavaScript activado.</p></noscript></main><footer><span>Minalva · Kairos</span><span>Un reto al día</span></footer>
+<!-- Métrica propia: aperturas agregadas, sin cookies ni identificadores. -->
 <script>
 const $=id=>document.getElementById(id);
 const key='minalva-10s-daily-v1';
